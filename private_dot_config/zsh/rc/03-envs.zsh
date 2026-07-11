@@ -43,3 +43,4 @@ export OPENAI_API_KEY=$(pass my/zai)
 # defaults to port 4096. Without this, team members can't connect to the server.
 export OPENCODE_PORT=4096
 export PI_DIALECT=glm
+export CODEGRAPH_ALLOW_UNSAFE_NODE=1

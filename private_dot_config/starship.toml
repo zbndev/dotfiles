@@ -145,7 +145,7 @@ typechanged = '[↺](yellow)'
 format = '[$symbol$branch(:$remote_branch)]($style)'
 symbol = ''
 style = 'bold purple'
-truncation_length = 11
+truncation_length = 255
 truncation_symbol = '⋯'
 ignore_branches = []
 
