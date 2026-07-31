@@ -38,8 +38,7 @@ export QT_QPA_PLATFORM="wayland-egl"
 export THEFUCK_EXCLUDE_RULES='fix_file'
 
 export ZAI_API_KEY=$(pass my/zai)
-export OPENAI_API_KEY=$(pass my/zai)
-
+export KIMI_API_KEY=$(pass my/kimi)
 # Fix: opencode defaults to --port 0 (ephemeral), but oh-my-openagent team mode
 # defaults to port 4096. Without this, team members can't connect to the server.
 export OPENCODE_PORT=4096
