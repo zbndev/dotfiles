@@ -1,0 +1,17 @@
+#
+# ~/.bashrc
+#
+
+if [[ -z $BUN_INSTALL && -r ${XDG_CONFIG_HOME:-$HOME/.config}/environment.d/10-dev.conf ]]; then
+  set -a
+  . "${XDG_CONFIG_HOME:-$HOME/.config}/environment.d/10-dev.conf"
+  set +a
+fi
+[[ -d $HOME/.lmstudio/bin && :$PATH: != *:$HOME/.lmstudio/bin:* ]] && PATH="$PATH:$HOME/.lmstudio/bin"
+
+# If not running interactively, don't do anything
+[[ $- != *i* ]] && return
+
+alias ls='ls --color=auto'
+alias grep='grep --color=auto'
+PS1='[\u@\h \W]\$ '

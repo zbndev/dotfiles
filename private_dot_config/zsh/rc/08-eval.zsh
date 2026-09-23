@@ -13,7 +13,7 @@ fi
 if [[ -f ~/.dircolors ]] && (( $+commands[dircolors] )); then
   typeset dircolors_cache="$_ZSH_CACHE_DIR/dircolors-zsh.zsh"
   if [[ ! -s $dircolors_cache || ~/.dircolors -nt $dircolors_cache || $commands[dircolors] -nt $dircolors_cache ]]; then
-    dircolors ~/.dircolors >| "$dircolors_cache"
+    dircolors -b ~/.dircolors >| "$dircolors_cache"
   fi
   source "$dircolors_cache"
   export ZLS_COLORS=$LS_COLORS

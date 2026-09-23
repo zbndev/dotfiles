@@ -1,0 +1,17 @@
+{
+  "trustedDependencies": [
+    "@code-yeongyu/comment-checker",
+    "@google/genai",
+    "@opencode-ai/cli",
+    "@opencode/cli",
+    "agent-browser",
+    "msgpackr-extract",
+    "oh-my-openagent",
+    "omo-ai",
+    "onnxruntime-node",
+    "opencode-ai",
+    "protobufjs",
+    "senpi-monorepo",
+    "sharp"
+  ]
+}

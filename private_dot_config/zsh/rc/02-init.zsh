@@ -3,13 +3,14 @@ typeset -g ZSH_CACHE_DIR="$_ZSH_CACHE_DIR/oh-my-zsh"
 mkdir -p "$ZSH_CACHE_DIR/completions"
 
 if [[ ! -r "$ANTIDOTE_INSTALL_DIR/antidote.zsh" ]]; then
-  print -u2 "Antidote is missing: $ANTIDOTE_INSTALL_DIR"
-  return 1
+  print -u2 "Antidote is missing: $ANTIDOTE_INSTALL_DIR (run: chezmoi apply)"
 fi
 
 _antidote_load_manifest() {
   local manifest=$1 generated=$2
   local generated_tmp
+
+  [[ -r "$ANTIDOTE_INSTALL_DIR/antidote.zsh" && -r $manifest ]] || return 0
 
   if [[ ! -s $generated || $manifest -nt $generated ]]; then
     generated_tmp="${generated}.tmp.$$"
@@ -32,6 +33,7 @@ fpath=(
   /usr/local/share/zsh-completions(N-/)
   "$ZDOTDIR/completions"(N-/)
   "${XDG_DATA_HOME:-$HOME/.local/share}/zsh-completions/src"(N-/)
+  ${BUN_INSTALL:+$BUN_INSTALL}(N-/)
   $fpath
 )
 
@@ -47,12 +49,13 @@ _antidote_load_manifest \
   "$_ZSH_CACHE_DIR/antidote-pre.zsh"
 
 autoload -Uz compinit
-typeset zcompdump="$ZDOTDIR/.zcompdump"
+typeset zcompdump="$_ZSH_CACHE_DIR/zcompdump"
 typeset -a old_zcompdump=($zcompdump(N.mh+24))
 if [[ -s $zcompdump && ${#old_zcompdump} == 0 ]]; then
   compinit -C -d "$zcompdump"
 else
   compinit -d "$zcompdump"
+  touch "$zcompdump"
 fi
 unset old_zcompdump
 

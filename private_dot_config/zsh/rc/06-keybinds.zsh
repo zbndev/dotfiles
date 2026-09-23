@@ -7,7 +7,6 @@ if [[ -n "${terminfo[kdch1]}" ]]; then
   bindkey -M emacs "${terminfo[kdch1]}" delete-char
 else
   bindkey -M emacs "^[[3~" delete-char
-  bindkey -M emacs "^[3;5~" delete-char
 fi
 
 # [Ctrl-Delete] - delete whole forward-word

@@ -11,7 +11,7 @@ if exists fzf; then
     --bind='ctrl-d:half-page-down'
     --bind='ctrl-u:half-page-up'
     --bind='ctrl-a:select-all'
-    --bind='ctrl-y:execute-silent(echo -n {+} | xclip -in -selection clipboard)'
+    --bind='ctrl-y:execute-silent(echo -n {+} | wl-copy)'
     --color=fg:#dbdbdb,bg:-1,hl:#5f87af
     --color=fg+:#ffffff,bg+:-1,hl+:#5fd7ff
     --color=info:#afaf87,prompt:#d7005f,pointer:#af5fff

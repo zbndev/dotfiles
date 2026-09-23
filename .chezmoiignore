@@ -1,3 +1,5 @@
 README.*
 
 assets/
+.config/zsh/.zcompdump*
+.config/zsh/.omo
