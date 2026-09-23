@@ -1,18 +1,22 @@
-zmodload zsh/zprof
+if [[ ${ZSH_PROFILE:-0} == 1 ]]; then
+  zmodload zsh/zprof
+fi
 
-for alias_file in $ZDOTDIR/aliases/[0-9][0-9]*.aliases.zsh; do
+for alias_file in "$ZDOTDIR"/aliases/[0-9][0-9]*.aliases.zsh(N); do
   source "$alias_file"
 done
 
-if [[ -f $ZDOTDIR/.zsh_aliases.local ]]; then
-  source $ZDOTDIR/.zsh_aliases.local
+if [[ -f "$ZDOTDIR/.zsh_aliases.local" ]]; then
+  source "$ZDOTDIR/.zsh_aliases.local"
 fi
 
-# rc
-for rc_file in $ZDOTDIR/rc/[0-9][0-9]*.zsh; do
-  [[ -f $rc_file ]] && source "$rc_file"
+for rc_file in "$ZDOTDIR"/rc/[0-9][0-9]*.zsh(N); do
+  source "$rc_file"
 done
 
+if [[ ${ZSH_PROFILE:-0} == 1 ]]; then
+  zprof
+fi
 
-# opencode
-export PATH=/home/herald/.opencode/bin:$PATH
+# bun completions
+[ -s "/home/herald/.local/share/bun/_bun" ] && source "/home/herald/.local/share/bun/_bun"

@@ -1,0 +1,1601 @@
+#compdef tidemarkctl
+
+autoload -U is-at-least
+
+_tidemarkctl() {
+    typeset -A opt_args
+    typeset -a _arguments_options
+    local ret=1
+
+    if is-at-least 5.2; then
+        _arguments_options=(-s -S -C)
+    else
+        _arguments_options=(-s -C)
+    fi
+
+    local context curcontext="$curcontext" state line
+    _arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+'-V[Print version]' \
+'--version[Print version]' \
+":: :_tidemarkctl_commands" \
+"*::: :->tidemarkctl" \
+&& ret=0
+    case $state in
+    (tidemarkctl)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:tidemarkctl-command-$line[1]:"
+        case $line[1] in
+            (version)
+_arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(usage)
+_arguments "${_arguments_options[@]}" : \
+'--provider=[Only this provider slug]:PROVIDER:_default' \
+'--account=[Only this account of that provider]:ACCOUNT:_default' \
+'--format=[How to print it]:FORMAT:(text json waybar)' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(guard)
+_arguments "${_arguments_options[@]}" : \
+'--min-remaining=[Fail when less than this percentage of the window is left]:MIN_REMAINING:_default' \
+'(--any)--window=[Judge this window key instead of the one a card leads with]:WINDOW:_default' \
+'--provider=[Only this provider slug]:PROVIDER:_default' \
+'--account=[Only this account of that provider]:ACCOUNT:_default' \
+'--any[Judge every window, not just the leading one]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(watch)
+_arguments "${_arguments_options[@]}" : \
+'--provider=[Only this provider slug]:PROVIDER:_default' \
+'--format=[\`json\` prints one event per line; \`waybar\` prints a card after every change]:FORMAT:(json waybar)' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(provider)
+_arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_tidemarkctl__subcmd__provider_commands" \
+"*::: :->provider" \
+&& ret=0
+
+    case $state in
+    (provider)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:tidemarkctl-provider-command-$line[1]:"
+        case $line[1] in
+            (catalog)
+_arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(list)
+_arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(add)
+_arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+':provider:_default' \
+&& ret=0
+;;
+(rm)
+_arguments "${_arguments_options[@]}" : \
+'--account=[Another account id; defaults to \`default\`]:ACCOUNT:_default' \
+'-h[Print help]' \
+'--help[Print help]' \
+':provider:_default' \
+&& ret=0
+;;
+(order)
+_arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+'*::providers:_default' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_tidemarkctl__subcmd__provider__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:tidemarkctl-provider-help-command-$line[1]:"
+        case $line[1] in
+            (catalog)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(add)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(rm)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(order)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(account)
+_arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_tidemarkctl__subcmd__account_commands" \
+"*::: :->account" \
+&& ret=0
+
+    case $state in
+    (account)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:tidemarkctl-account-command-$line[1]:"
+        case $line[1] in
+            (add)
+_arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+':provider:_default' \
+':account:_default' \
+&& ret=0
+;;
+(rm)
+_arguments "${_arguments_options[@]}" : \
+'--account=[Another account id; defaults to \`default\`]:ACCOUNT:_default' \
+'-h[Print help]' \
+'--help[Print help]' \
+':provider:_default' \
+&& ret=0
+;;
+(rename)
+_arguments "${_arguments_options[@]}" : \
+'--account=[Another account id; defaults to \`default\`]:ACCOUNT:_default' \
+'-h[Print help]' \
+'--help[Print help]' \
+':provider:_default' \
+':new:_default' \
+&& ret=0
+;;
+(order)
+_arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+':provider:_default' \
+'*::accounts:_default' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_tidemarkctl__subcmd__account__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:tidemarkctl-account-help-command-$line[1]:"
+        case $line[1] in
+            (add)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(rm)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(rename)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(order)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(auth)
+_arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_tidemarkctl__subcmd__auth_commands" \
+"*::: :->auth" \
+&& ret=0
+
+    case $state in
+    (auth)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:tidemarkctl-auth-command-$line[1]:"
+        case $line[1] in
+            (set-key)
+_arguments "${_arguments_options[@]}" : \
+'--account=[Another account id; defaults to \`default\`]:ACCOUNT:_default' \
+'--key-file=[Read the key from this file instead of stdin]:KEY_FILE:_files' \
+'-h[Print help]' \
+'--help[Print help]' \
+':provider:_default' \
+&& ret=0
+;;
+(set-session)
+_arguments "${_arguments_options[@]}" : \
+'--account=[Another account id; defaults to \`default\`]:ACCOUNT:_default' \
+'--key-file=[Read the session from this file instead of stdin]:KEY_FILE:_files' \
+'-h[Print help]' \
+'--help[Print help]' \
+':provider:_default' \
+&& ret=0
+;;
+(sign-out)
+_arguments "${_arguments_options[@]}" : \
+'--account=[Another account id; defaults to \`default\`]:ACCOUNT:_default' \
+'-h[Print help]' \
+'--help[Print help]' \
+':provider:_default' \
+&& ret=0
+;;
+(login)
+_arguments "${_arguments_options[@]}" : \
+'--account=[Another account id; defaults to \`default\`]:ACCOUNT:_default' \
+'-h[Print help]' \
+'--help[Print help]' \
+':provider:_default' \
+&& ret=0
+;;
+(cancel-login)
+_arguments "${_arguments_options[@]}" : \
+'--account=[Another account id; defaults to \`default\`]:ACCOUNT:_default' \
+'-h[Print help]' \
+'--help[Print help]' \
+':provider:_default' \
+&& ret=0
+;;
+(sources)
+_arguments "${_arguments_options[@]}" : \
+'--account=[Another account id; defaults to \`default\`]:ACCOUNT:_default' \
+'-h[Print help]' \
+'--help[Print help]' \
+':provider:_default' \
+&& ret=0
+;;
+(select)
+_arguments "${_arguments_options[@]}" : \
+'--account=[Another account id; defaults to \`default\`]:ACCOUNT:_default' \
+'--mode=[\`oauth\` or \`cli\`, or a dynamic mode value from \`auth sources\`]:MODE:_default' \
+'--candidate=[The candidate id, for a mode that offers a choice]:CANDIDATE:_default' \
+'-h[Print help]' \
+'--help[Print help]' \
+':provider:_default' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_tidemarkctl__subcmd__auth__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:tidemarkctl-auth-help-command-$line[1]:"
+        case $line[1] in
+            (set-key)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(set-session)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(sign-out)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(login)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(cancel-login)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(sources)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(select)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(refresh)
+_arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+'::provider -- A provider slug. Omitted, every configured account is polled:_default' \
+&& ret=0
+;;
+(option)
+_arguments "${_arguments_options[@]}" : \
+'--account=[Another account id; defaults to \`default\`]:ACCOUNT:_default' \
+'-h[Print help]' \
+'--help[Print help]' \
+':provider:_default' \
+':name:_default' \
+':value:_default' \
+&& ret=0
+;;
+(notify)
+_arguments "${_arguments_options[@]}" : \
+'--account=[Another account id; defaults to \`default\`]:ACCOUNT:_default' \
+'-h[Print help]' \
+'--help[Print help]' \
+':provider:_default' \
+':window:_default' \
+':enabled:(on off)' \
+&& ret=0
+;;
+(config)
+_arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_tidemarkctl__subcmd__config_commands" \
+"*::: :->config" \
+&& ret=0
+
+    case $state in
+    (config)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:tidemarkctl-config-command-$line[1]:"
+        case $line[1] in
+            (show)
+_arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(proxy)
+_arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+':mode -- off, http, https or socks5:_default' \
+'::host -- Required by every mode but `off`:_default' \
+'::port -- Required by every mode but `off`:_default' \
+&& ret=0
+;;
+(refresh)
+_arguments "${_arguments_options[@]}" : \
+'--minutes=[Minutes between polls in manual mode, 1 to 120]:MINUTES:_default' \
+'-h[Print help]' \
+'--help[Print help]' \
+':mode -- auto or manual:_default' \
+&& ret=0
+;;
+(retention)
+_arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+':retention:_default' \
+&& ret=0
+;;
+(theme)
+_arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+':theme:_default' \
+&& ret=0
+;;
+(startup)
+_arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+':mode:_default' \
+&& ret=0
+;;
+(release-check)
+_arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+':enabled:(on off)' \
+&& ret=0
+;;
+(minimize-on-close)
+_arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+':enabled:(on off)' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_tidemarkctl__subcmd__config__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:tidemarkctl-config-help-command-$line[1]:"
+        case $line[1] in
+            (show)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(proxy)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(refresh)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(retention)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(theme)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(startup)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(release-check)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(minimize-on-close)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(history)
+_arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_tidemarkctl__subcmd__history_commands" \
+"*::: :->history" \
+&& ret=0
+
+    case $state in
+    (history)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:tidemarkctl-history-command-$line[1]:"
+        case $line[1] in
+            (segment)
+_arguments "${_arguments_options[@]}" : \
+'--account=[Another account id; defaults to \`default\`]:ACCOUNT:_default' \
+'-h[Print help]' \
+'--help[Print help]' \
+':provider:_default' \
+':window:_default' \
+&& ret=0
+;;
+(clear)
+_arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_tidemarkctl__subcmd__history__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:tidemarkctl-history-help-command-$line[1]:"
+        case $line[1] in
+            (segment)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(clear)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(data)
+_arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(update)
+_arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(completions)
+_arguments "${_arguments_options[@]}" : \
+'-h[Print help]' \
+'--help[Print help]' \
+':shell:(bash elvish fish powershell zsh)' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_tidemarkctl__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:tidemarkctl-help-command-$line[1]:"
+        case $line[1] in
+            (version)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(usage)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(guard)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(watch)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(provider)
+_arguments "${_arguments_options[@]}" : \
+":: :_tidemarkctl__subcmd__help__subcmd__provider_commands" \
+"*::: :->provider" \
+&& ret=0
+
+    case $state in
+    (provider)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:tidemarkctl-help-provider-command-$line[1]:"
+        case $line[1] in
+            (catalog)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(add)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(rm)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(order)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(account)
+_arguments "${_arguments_options[@]}" : \
+":: :_tidemarkctl__subcmd__help__subcmd__account_commands" \
+"*::: :->account" \
+&& ret=0
+
+    case $state in
+    (account)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:tidemarkctl-help-account-command-$line[1]:"
+        case $line[1] in
+            (add)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(rm)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(rename)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(order)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(auth)
+_arguments "${_arguments_options[@]}" : \
+":: :_tidemarkctl__subcmd__help__subcmd__auth_commands" \
+"*::: :->auth" \
+&& ret=0
+
+    case $state in
+    (auth)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:tidemarkctl-help-auth-command-$line[1]:"
+        case $line[1] in
+            (set-key)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(set-session)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(sign-out)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(login)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(cancel-login)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(sources)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(select)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(refresh)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(option)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(notify)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(config)
+_arguments "${_arguments_options[@]}" : \
+":: :_tidemarkctl__subcmd__help__subcmd__config_commands" \
+"*::: :->config" \
+&& ret=0
+
+    case $state in
+    (config)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:tidemarkctl-help-config-command-$line[1]:"
+        case $line[1] in
+            (show)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(proxy)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(refresh)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(retention)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(theme)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(startup)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(release-check)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(minimize-on-close)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(history)
+_arguments "${_arguments_options[@]}" : \
+":: :_tidemarkctl__subcmd__help__subcmd__history_commands" \
+"*::: :->history" \
+&& ret=0
+
+    case $state in
+    (history)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:tidemarkctl-help-history-command-$line[1]:"
+        case $line[1] in
+            (segment)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(clear)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(data)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(update)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(completions)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+}
+
+(( $+functions[_tidemarkctl_commands] )) ||
+_tidemarkctl_commands() {
+    local commands; commands=(
+'version:This client'\''s version, and the daemon'\''s' \
+'usage:What every configured account currently reports' \
+'guard:Exit 0 when enough quota is left to start something, 1 when there is not' \
+'watch:Print the daemon'\''s changes as they arrive, one JSON object per line' \
+'provider:The provider catalog, the configured set, and what is in it' \
+'account:The accounts one provider carries' \
+'auth:Credentials\: keys, pasted sessions, logins and local sources' \
+'refresh:Poll now\: one provider, or everything' \
+'option:One of a provider'\''s own settings' \
+'notify:Notifications for one window of one account' \
+'config:Application preferences the daemon keeps in config.toml' \
+'history:Stored history' \
+'data:Paths and storage facts' \
+'update:A newer published release, if the daemon knows of one' \
+'completions:Print a shell completion script on stdout' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'tidemarkctl commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__account_commands] )) ||
+_tidemarkctl__subcmd__account_commands() {
+    local commands; commands=(
+'add:Add one more account to a provider the config already has' \
+'rm:Remove one account. The same call as \`provider rm\`' \
+'rename:Rename an account, carrying its credential and history to the new id' \
+'order:Rewrite one provider'\''s account order' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'tidemarkctl account commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__account__subcmd__add_commands] )) ||
+_tidemarkctl__subcmd__account__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl account add commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__account__subcmd__help_commands] )) ||
+_tidemarkctl__subcmd__account__subcmd__help_commands() {
+    local commands; commands=(
+'add:Add one more account to a provider the config already has' \
+'rm:Remove one account. The same call as \`provider rm\`' \
+'rename:Rename an account, carrying its credential and history to the new id' \
+'order:Rewrite one provider'\''s account order' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'tidemarkctl account help commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__account__subcmd__help__subcmd__add_commands] )) ||
+_tidemarkctl__subcmd__account__subcmd__help__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl account help add commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__account__subcmd__help__subcmd__help_commands] )) ||
+_tidemarkctl__subcmd__account__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl account help help commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__account__subcmd__help__subcmd__order_commands] )) ||
+_tidemarkctl__subcmd__account__subcmd__help__subcmd__order_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl account help order commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__account__subcmd__help__subcmd__rename_commands] )) ||
+_tidemarkctl__subcmd__account__subcmd__help__subcmd__rename_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl account help rename commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__account__subcmd__help__subcmd__rm_commands] )) ||
+_tidemarkctl__subcmd__account__subcmd__help__subcmd__rm_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl account help rm commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__account__subcmd__order_commands] )) ||
+_tidemarkctl__subcmd__account__subcmd__order_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl account order commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__account__subcmd__rename_commands] )) ||
+_tidemarkctl__subcmd__account__subcmd__rename_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl account rename commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__account__subcmd__rm_commands] )) ||
+_tidemarkctl__subcmd__account__subcmd__rm_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl account rm commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__auth_commands] )) ||
+_tidemarkctl__subcmd__auth_commands() {
+    local commands; commands=(
+'set-key:Store an API key. The key is read from stdin, or from --key-file' \
+'set-session:Store a browser session header. Read like a key' \
+'sign-out:Remove whatever credential Tidemark holds for an account' \
+'login:Print the authorize URL, then wait for the browser to come back' \
+'cancel-login:Abandon a login that is waiting' \
+'sources:The dynamic local authentication sources the daemon can see, without credentials' \
+'select:Record which authentication source this account uses' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'tidemarkctl auth commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__auth__subcmd__cancel-login_commands] )) ||
+_tidemarkctl__subcmd__auth__subcmd__cancel-login_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl auth cancel-login commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__auth__subcmd__help_commands] )) ||
+_tidemarkctl__subcmd__auth__subcmd__help_commands() {
+    local commands; commands=(
+'set-key:Store an API key. The key is read from stdin, or from --key-file' \
+'set-session:Store a browser session header. Read like a key' \
+'sign-out:Remove whatever credential Tidemark holds for an account' \
+'login:Print the authorize URL, then wait for the browser to come back' \
+'cancel-login:Abandon a login that is waiting' \
+'sources:The dynamic local authentication sources the daemon can see, without credentials' \
+'select:Record which authentication source this account uses' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'tidemarkctl auth help commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__auth__subcmd__help__subcmd__cancel-login_commands] )) ||
+_tidemarkctl__subcmd__auth__subcmd__help__subcmd__cancel-login_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl auth help cancel-login commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__auth__subcmd__help__subcmd__help_commands] )) ||
+_tidemarkctl__subcmd__auth__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl auth help help commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__auth__subcmd__help__subcmd__login_commands] )) ||
+_tidemarkctl__subcmd__auth__subcmd__help__subcmd__login_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl auth help login commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__auth__subcmd__help__subcmd__select_commands] )) ||
+_tidemarkctl__subcmd__auth__subcmd__help__subcmd__select_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl auth help select commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__auth__subcmd__help__subcmd__set-key_commands] )) ||
+_tidemarkctl__subcmd__auth__subcmd__help__subcmd__set-key_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl auth help set-key commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__auth__subcmd__help__subcmd__set-session_commands] )) ||
+_tidemarkctl__subcmd__auth__subcmd__help__subcmd__set-session_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl auth help set-session commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__auth__subcmd__help__subcmd__sign-out_commands] )) ||
+_tidemarkctl__subcmd__auth__subcmd__help__subcmd__sign-out_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl auth help sign-out commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__auth__subcmd__help__subcmd__sources_commands] )) ||
+_tidemarkctl__subcmd__auth__subcmd__help__subcmd__sources_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl auth help sources commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__auth__subcmd__login_commands] )) ||
+_tidemarkctl__subcmd__auth__subcmd__login_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl auth login commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__auth__subcmd__select_commands] )) ||
+_tidemarkctl__subcmd__auth__subcmd__select_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl auth select commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__auth__subcmd__set-key_commands] )) ||
+_tidemarkctl__subcmd__auth__subcmd__set-key_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl auth set-key commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__auth__subcmd__set-session_commands] )) ||
+_tidemarkctl__subcmd__auth__subcmd__set-session_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl auth set-session commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__auth__subcmd__sign-out_commands] )) ||
+_tidemarkctl__subcmd__auth__subcmd__sign-out_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl auth sign-out commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__auth__subcmd__sources_commands] )) ||
+_tidemarkctl__subcmd__auth__subcmd__sources_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl auth sources commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__completions_commands] )) ||
+_tidemarkctl__subcmd__completions_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl completions commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__config_commands] )) ||
+_tidemarkctl__subcmd__config_commands() {
+    local commands; commands=(
+'show:Every preference, as the daemon holds it' \
+'proxy:The one proxy every request and every child process goes through' \
+'refresh:How healthy accounts are paced' \
+'retention:forever, six-months or one-year' \
+'theme:system, light or dark' \
+'startup:app, daemon or off' \
+'release-check:Whether the daemon may ask GitHub for the latest release' \
+'minimize-on-close:Whether the window'\''s close button hides it' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'tidemarkctl config commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__config__subcmd__help_commands] )) ||
+_tidemarkctl__subcmd__config__subcmd__help_commands() {
+    local commands; commands=(
+'show:Every preference, as the daemon holds it' \
+'proxy:The one proxy every request and every child process goes through' \
+'refresh:How healthy accounts are paced' \
+'retention:forever, six-months or one-year' \
+'theme:system, light or dark' \
+'startup:app, daemon or off' \
+'release-check:Whether the daemon may ask GitHub for the latest release' \
+'minimize-on-close:Whether the window'\''s close button hides it' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'tidemarkctl config help commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__config__subcmd__help__subcmd__help_commands] )) ||
+_tidemarkctl__subcmd__config__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl config help help commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__config__subcmd__help__subcmd__minimize-on-close_commands] )) ||
+_tidemarkctl__subcmd__config__subcmd__help__subcmd__minimize-on-close_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl config help minimize-on-close commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__config__subcmd__help__subcmd__proxy_commands] )) ||
+_tidemarkctl__subcmd__config__subcmd__help__subcmd__proxy_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl config help proxy commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__config__subcmd__help__subcmd__refresh_commands] )) ||
+_tidemarkctl__subcmd__config__subcmd__help__subcmd__refresh_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl config help refresh commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__config__subcmd__help__subcmd__release-check_commands] )) ||
+_tidemarkctl__subcmd__config__subcmd__help__subcmd__release-check_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl config help release-check commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__config__subcmd__help__subcmd__retention_commands] )) ||
+_tidemarkctl__subcmd__config__subcmd__help__subcmd__retention_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl config help retention commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__config__subcmd__help__subcmd__show_commands] )) ||
+_tidemarkctl__subcmd__config__subcmd__help__subcmd__show_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl config help show commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__config__subcmd__help__subcmd__startup_commands] )) ||
+_tidemarkctl__subcmd__config__subcmd__help__subcmd__startup_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl config help startup commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__config__subcmd__help__subcmd__theme_commands] )) ||
+_tidemarkctl__subcmd__config__subcmd__help__subcmd__theme_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl config help theme commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__config__subcmd__minimize-on-close_commands] )) ||
+_tidemarkctl__subcmd__config__subcmd__minimize-on-close_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl config minimize-on-close commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__config__subcmd__proxy_commands] )) ||
+_tidemarkctl__subcmd__config__subcmd__proxy_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl config proxy commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__config__subcmd__refresh_commands] )) ||
+_tidemarkctl__subcmd__config__subcmd__refresh_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl config refresh commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__config__subcmd__release-check_commands] )) ||
+_tidemarkctl__subcmd__config__subcmd__release-check_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl config release-check commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__config__subcmd__retention_commands] )) ||
+_tidemarkctl__subcmd__config__subcmd__retention_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl config retention commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__config__subcmd__show_commands] )) ||
+_tidemarkctl__subcmd__config__subcmd__show_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl config show commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__config__subcmd__startup_commands] )) ||
+_tidemarkctl__subcmd__config__subcmd__startup_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl config startup commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__config__subcmd__theme_commands] )) ||
+_tidemarkctl__subcmd__config__subcmd__theme_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl config theme commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__data_commands] )) ||
+_tidemarkctl__subcmd__data_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl data commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__guard_commands] )) ||
+_tidemarkctl__subcmd__guard_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl guard commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help_commands] )) ||
+_tidemarkctl__subcmd__help_commands() {
+    local commands; commands=(
+'version:This client'\''s version, and the daemon'\''s' \
+'usage:What every configured account currently reports' \
+'guard:Exit 0 when enough quota is left to start something, 1 when there is not' \
+'watch:Print the daemon'\''s changes as they arrive, one JSON object per line' \
+'provider:The provider catalog, the configured set, and what is in it' \
+'account:The accounts one provider carries' \
+'auth:Credentials\: keys, pasted sessions, logins and local sources' \
+'refresh:Poll now\: one provider, or everything' \
+'option:One of a provider'\''s own settings' \
+'notify:Notifications for one window of one account' \
+'config:Application preferences the daemon keeps in config.toml' \
+'history:Stored history' \
+'data:Paths and storage facts' \
+'update:A newer published release, if the daemon knows of one' \
+'completions:Print a shell completion script on stdout' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'tidemarkctl help commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__account_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__account_commands() {
+    local commands; commands=(
+'add:Add one more account to a provider the config already has' \
+'rm:Remove one account. The same call as \`provider rm\`' \
+'rename:Rename an account, carrying its credential and history to the new id' \
+'order:Rewrite one provider'\''s account order' \
+    )
+    _describe -t commands 'tidemarkctl help account commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__account__subcmd__add_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__account__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help account add commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__account__subcmd__order_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__account__subcmd__order_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help account order commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__account__subcmd__rename_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__account__subcmd__rename_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help account rename commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__account__subcmd__rm_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__account__subcmd__rm_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help account rm commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__auth_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__auth_commands() {
+    local commands; commands=(
+'set-key:Store an API key. The key is read from stdin, or from --key-file' \
+'set-session:Store a browser session header. Read like a key' \
+'sign-out:Remove whatever credential Tidemark holds for an account' \
+'login:Print the authorize URL, then wait for the browser to come back' \
+'cancel-login:Abandon a login that is waiting' \
+'sources:The dynamic local authentication sources the daemon can see, without credentials' \
+'select:Record which authentication source this account uses' \
+    )
+    _describe -t commands 'tidemarkctl help auth commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__auth__subcmd__cancel-login_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__auth__subcmd__cancel-login_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help auth cancel-login commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__auth__subcmd__login_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__auth__subcmd__login_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help auth login commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__auth__subcmd__select_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__auth__subcmd__select_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help auth select commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__auth__subcmd__set-key_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__auth__subcmd__set-key_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help auth set-key commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__auth__subcmd__set-session_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__auth__subcmd__set-session_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help auth set-session commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__auth__subcmd__sign-out_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__auth__subcmd__sign-out_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help auth sign-out commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__auth__subcmd__sources_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__auth__subcmd__sources_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help auth sources commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__completions_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__completions_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help completions commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__config_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__config_commands() {
+    local commands; commands=(
+'show:Every preference, as the daemon holds it' \
+'proxy:The one proxy every request and every child process goes through' \
+'refresh:How healthy accounts are paced' \
+'retention:forever, six-months or one-year' \
+'theme:system, light or dark' \
+'startup:app, daemon or off' \
+'release-check:Whether the daemon may ask GitHub for the latest release' \
+'minimize-on-close:Whether the window'\''s close button hides it' \
+    )
+    _describe -t commands 'tidemarkctl help config commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__config__subcmd__minimize-on-close_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__config__subcmd__minimize-on-close_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help config minimize-on-close commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__config__subcmd__proxy_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__config__subcmd__proxy_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help config proxy commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__config__subcmd__refresh_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__config__subcmd__refresh_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help config refresh commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__config__subcmd__release-check_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__config__subcmd__release-check_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help config release-check commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__config__subcmd__retention_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__config__subcmd__retention_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help config retention commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__config__subcmd__show_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__config__subcmd__show_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help config show commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__config__subcmd__startup_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__config__subcmd__startup_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help config startup commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__config__subcmd__theme_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__config__subcmd__theme_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help config theme commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__data_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__data_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help data commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__guard_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__guard_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help guard commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__help_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help help commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__history_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__history_commands() {
+    local commands; commands=(
+'segment:The stored points of one window'\''s current segment, oldest first' \
+'clear:Delete every stored point, segment and notification record' \
+    )
+    _describe -t commands 'tidemarkctl help history commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__history__subcmd__clear_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__history__subcmd__clear_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help history clear commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__history__subcmd__segment_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__history__subcmd__segment_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help history segment commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__notify_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__notify_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help notify commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__option_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__option_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help option commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__provider_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__provider_commands() {
+    local commands; commands=(
+'catalog:Every provider this build knows how to configure' \
+'list:Every configured account, with its state' \
+'add:Configure a provider, creating its default account' \
+'rm:Remove one configured account, its credentials and its card' \
+'order:Rewrite the order the cards go in. Must name every configured provider' \
+    )
+    _describe -t commands 'tidemarkctl help provider commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__provider__subcmd__add_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__provider__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help provider add commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__provider__subcmd__catalog_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__provider__subcmd__catalog_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help provider catalog commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__provider__subcmd__list_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__provider__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help provider list commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__provider__subcmd__order_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__provider__subcmd__order_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help provider order commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__provider__subcmd__rm_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__provider__subcmd__rm_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help provider rm commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__refresh_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__refresh_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help refresh commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__update_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__update_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help update commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__usage_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__usage_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help usage commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__version_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__version_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help version commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__help__subcmd__watch_commands] )) ||
+_tidemarkctl__subcmd__help__subcmd__watch_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl help watch commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__history_commands] )) ||
+_tidemarkctl__subcmd__history_commands() {
+    local commands; commands=(
+'segment:The stored points of one window'\''s current segment, oldest first' \
+'clear:Delete every stored point, segment and notification record' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'tidemarkctl history commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__history__subcmd__clear_commands] )) ||
+_tidemarkctl__subcmd__history__subcmd__clear_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl history clear commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__history__subcmd__help_commands] )) ||
+_tidemarkctl__subcmd__history__subcmd__help_commands() {
+    local commands; commands=(
+'segment:The stored points of one window'\''s current segment, oldest first' \
+'clear:Delete every stored point, segment and notification record' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'tidemarkctl history help commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__history__subcmd__help__subcmd__clear_commands] )) ||
+_tidemarkctl__subcmd__history__subcmd__help__subcmd__clear_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl history help clear commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__history__subcmd__help__subcmd__help_commands] )) ||
+_tidemarkctl__subcmd__history__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl history help help commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__history__subcmd__help__subcmd__segment_commands] )) ||
+_tidemarkctl__subcmd__history__subcmd__help__subcmd__segment_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl history help segment commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__history__subcmd__segment_commands] )) ||
+_tidemarkctl__subcmd__history__subcmd__segment_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl history segment commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__notify_commands] )) ||
+_tidemarkctl__subcmd__notify_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl notify commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__option_commands] )) ||
+_tidemarkctl__subcmd__option_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl option commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__provider_commands] )) ||
+_tidemarkctl__subcmd__provider_commands() {
+    local commands; commands=(
+'catalog:Every provider this build knows how to configure' \
+'list:Every configured account, with its state' \
+'add:Configure a provider, creating its default account' \
+'rm:Remove one configured account, its credentials and its card' \
+'order:Rewrite the order the cards go in. Must name every configured provider' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'tidemarkctl provider commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__provider__subcmd__add_commands] )) ||
+_tidemarkctl__subcmd__provider__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl provider add commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__provider__subcmd__catalog_commands] )) ||
+_tidemarkctl__subcmd__provider__subcmd__catalog_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl provider catalog commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__provider__subcmd__help_commands] )) ||
+_tidemarkctl__subcmd__provider__subcmd__help_commands() {
+    local commands; commands=(
+'catalog:Every provider this build knows how to configure' \
+'list:Every configured account, with its state' \
+'add:Configure a provider, creating its default account' \
+'rm:Remove one configured account, its credentials and its card' \
+'order:Rewrite the order the cards go in. Must name every configured provider' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'tidemarkctl provider help commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__provider__subcmd__help__subcmd__add_commands] )) ||
+_tidemarkctl__subcmd__provider__subcmd__help__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl provider help add commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__provider__subcmd__help__subcmd__catalog_commands] )) ||
+_tidemarkctl__subcmd__provider__subcmd__help__subcmd__catalog_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl provider help catalog commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__provider__subcmd__help__subcmd__help_commands] )) ||
+_tidemarkctl__subcmd__provider__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl provider help help commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__provider__subcmd__help__subcmd__list_commands] )) ||
+_tidemarkctl__subcmd__provider__subcmd__help__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl provider help list commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__provider__subcmd__help__subcmd__order_commands] )) ||
+_tidemarkctl__subcmd__provider__subcmd__help__subcmd__order_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl provider help order commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__provider__subcmd__help__subcmd__rm_commands] )) ||
+_tidemarkctl__subcmd__provider__subcmd__help__subcmd__rm_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl provider help rm commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__provider__subcmd__list_commands] )) ||
+_tidemarkctl__subcmd__provider__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl provider list commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__provider__subcmd__order_commands] )) ||
+_tidemarkctl__subcmd__provider__subcmd__order_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl provider order commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__provider__subcmd__rm_commands] )) ||
+_tidemarkctl__subcmd__provider__subcmd__rm_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl provider rm commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__refresh_commands] )) ||
+_tidemarkctl__subcmd__refresh_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl refresh commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__update_commands] )) ||
+_tidemarkctl__subcmd__update_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl update commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__usage_commands] )) ||
+_tidemarkctl__subcmd__usage_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl usage commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__version_commands] )) ||
+_tidemarkctl__subcmd__version_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl version commands' commands "$@"
+}
+(( $+functions[_tidemarkctl__subcmd__watch_commands] )) ||
+_tidemarkctl__subcmd__watch_commands() {
+    local commands; commands=()
+    _describe -t commands 'tidemarkctl watch commands' commands "$@"
+}
+
+if [ "$funcstack[1]" = "_tidemarkctl" ]; then
+    _tidemarkctl "$@"
+else
+    compdef _tidemarkctl tidemarkctl
+fi

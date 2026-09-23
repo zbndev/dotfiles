@@ -7,11 +7,8 @@ alias ll='ls -l'
 alias la='ls -la'
 alias lt='ls --tree --icons=always'
 
-alias rmrf='rm -rf'
-alias .z='source ~/.config/zsh/.zshrc'
+alias .z='exec zsh'
 
 alias c='clear'
 
 alias deploy='git fetch && git pull && docker compose up --build -d'
-
-alias oc='opencode --port 4096'

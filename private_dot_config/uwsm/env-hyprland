@@ -9,6 +9,8 @@ export ELECTRON_OZONE_PLATFORM_HINT='auto'
 export XDG_CURRENT_DESKTOP=Hyprland
 export XDG_SESSION_TYPE=wayland
 export XDG_SESSION_DESKTOP=Hyprland
+# Let Chromium/Electron select the active GNOME Keyring via libsecret.
+export GNOME_DESKTOP_SESSION_ID='this-is-deprecated'
 
 # ############# Others #############
 export _JAVA_AWT_WM_NONREPARENTING=1

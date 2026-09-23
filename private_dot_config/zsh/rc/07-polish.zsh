@@ -5,7 +5,7 @@ if exists fzf; then
     --no-mouse --height=50% -1 --reverse --multi --inline-info
     --preview '([[ -f {} ]] && [[ \$(file --mime {}) =~ binary ]] && echo {} is a binary file) || ([[ -f {} ]] && (batcat --style=numbers --color=always {} || bat --style=numbers --color=always {} || cat {}) 2>/dev/null) || ([[ -d {} ]] && (tree -C {} | less)) || echo {} 2>/dev/null | head -200'
     --preview-window='right:hidden:wrap'
-    --bind='ctrl-v:execute(batcat --style=numbers --color=always {} < /dev/tty > /dev/tty 2>/dev/null || bat --style=numbers --color=always {} < /dev/tty > /dev/tty 2>/dev/null || less -f {} < /dev/tty > /dev/tty 2>7dev/null)'
+    --bind='ctrl-v:execute(batcat --style=numbers --color=always {} < /dev/tty > /dev/tty 2>/dev/null || bat --style=numbers --color=always {} < /dev/tty > /dev/tty 2>/dev/null || less -f {} < /dev/tty > /dev/tty 2>/dev/null)'
     --bind 'ctrl-e:execute(nvim {} < /dev/tty > /dev/tty 2>&1)'
     --bind='ctrl-p:toggle-preview'
     --bind='ctrl-d:half-page-down'
@@ -47,11 +47,12 @@ if exists bat || exists batcat; then
 fi
 
 if exists gpgconf; then
-  export GPG_TTY=$(tty)
+  [[ -n $TTY ]] && export GPG_TTY=$TTY
   if [[ -z "$SSH_AUTH_SOCK" ]]; then
     export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
   fi
   if [[ ! -S "${SSH_AUTH_SOCK:-}" ]]; then
     gpgconf --launch gpg-agent
   fi
+  exists gpg-connect-agent && gpg-connect-agent updatestartuptty /bye >/dev/null
 fi

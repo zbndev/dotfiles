@@ -1,43 +1,36 @@
-# Cached evals — generate output once, cache to file, source from cache on subsequent runs
-# Cache invalidates automatically when tool version changes
-
-# fzf (static output)
-if (( $+commands[fzf] )); then
-  _cache_eval fzf --zsh
+if [[ -t 0 && -t 1 ]] && (( $+commands[fzf] )); then
+  _cache_source fzf-zsh fzf --zsh
 fi
 
-# zoxide (static output)
 if (( $+commands[zoxide] )); then
-  _cache_eval zoxide init --cmd cd zsh
+  _cache_source zoxide-zsh zoxide init --cmd cd zsh
 fi
 
-# starship (static output, must run BEFORE prompt renders)
 if (( $+commands[starship] )); then
-  _cache_eval starship init zsh
+  _cache_source starship-zsh starship init zsh
 fi
 
-# dircolors (static output, depends on ~/.dircolors file)
 if [[ -f ~/.dircolors ]] && (( $+commands[dircolors] )); then
-  _cache_eval dircolors ~/.dircolors
+  typeset dircolors_cache="$_ZSH_CACHE_DIR/dircolors-zsh.zsh"
+  if [[ ! -s $dircolors_cache || ~/.dircolors -nt $dircolors_cache || $commands[dircolors] -nt $dircolors_cache ]]; then
+    dircolors ~/.dircolors >| "$dircolors_cache"
+  fi
+  source "$dircolors_cache"
   export ZLS_COLORS=$LS_COLORS
 fi
 
-# Completion colors — MUST be after LS_COLORS is set, not in rc/05
 zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
 
-# atuin — SPECIAL HANDLING: cache static init, dynamic per-session lines
 if (( $+commands[atuin] )); then
-  # Cache the static part of atuin init (keybindings, config, widgets)
-  # ATUIN_SESSION and ATUIN_SHLVL must be unique per shell
-  _cache_eval atuin init zsh
-  # Generate unique session UUID for each shell
-  export ATUIN_SESSION="$(atuin uuid 2>/dev/null)"
-  export ATUIN_SHLVL=$SHLVL
+  _cache_source atuin-zsh atuin init zsh
 fi
 
-# Lazy-load thefuck — only initializes on first use
 fuck() {
   unset -f fuck
-  eval "$(thefuck --alias fuck)"
+  (( $+commands[thefuck] )) || {
+    print -u2 'thefuck is not installed'
+    return 127
+  }
+  eval "$(thefuck --alias fuck 2>/dev/null)"
   fuck "$@"
 }

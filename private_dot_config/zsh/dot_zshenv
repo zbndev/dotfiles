@@ -1,0 +1,2 @@
+# Descendant Zsh processes read this file when they inherit exported ZDOTDIR.
+[[ -r "$HOME/.zshenv" ]] && source "$HOME/.zshenv"

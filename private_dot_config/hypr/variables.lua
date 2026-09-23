@@ -7,10 +7,10 @@ return {
 
 	-- Apps
 	terminal = "kitty",
-	browser = "firefox",
+	browser = "google-chrome",
 	editor = "code",
-	fileExplorer = "thunar",
-	audioSettings = "pavucontrol",
+	fileExplorer = "nautilus",
+	audioSettings = "pwvucontrol",
 
 	-- Touchpad
 	touchpadDisableTyping = true,
@@ -43,6 +43,7 @@ return {
 	-- Window styling
 	windowOpacity = 0.95,
 	windowRounding = 15,
+	windowRoundingPower = 2,
 	windowBorderSize = 1,
 	activeWindowBorderColour = "rgba(" .. scheme.primary .. "e6)",
 	inactiveWindowBorderColour = "rgba(" .. scheme.onSurfaceVariant .. "11)",

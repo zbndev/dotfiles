@@ -5,6 +5,174 @@
                 "scale": 1
             }
         },
+        "deformScale": 1,
+        "font": {
+            "body": {
+                "family": "GoogleSansFlex",
+                "large": {
+                    "italic": false,
+                    "size": 16,
+                    "vaxes": {
+                        "ROND": 25
+                    },
+                    "weight": 400
+                },
+                "medium": {
+                    "italic": false,
+                    "size": 14,
+                    "vaxes": {
+                        "ROND": 25
+                    },
+                    "weight": 400
+                },
+                "small": {
+                    "italic": false,
+                    "size": 12,
+                    "vaxes": {
+                        "ROND": 25
+                    },
+                    "weight": 400
+                }
+            },
+            "clock": "Rubik",
+            "headline": {
+                "family": "GoogleSansFlex",
+                "large": {
+                    "italic": false,
+                    "size": 32,
+                    "vaxes": {
+                        "ROND": 25
+                    },
+                    "weight": 500
+                },
+                "medium": {
+                    "italic": false,
+                    "size": 28,
+                    "vaxes": {
+                        "ROND": 25
+                    },
+                    "weight": 500
+                },
+                "small": {
+                    "italic": false,
+                    "size": 24,
+                    "vaxes": {
+                        "ROND": 25
+                    },
+                    "weight": 500
+                }
+            },
+            "icon": {
+                "extraLarge": {
+                    "italic": false,
+                    "size": 36,
+                    "vaxes": {
+                    },
+                    "weight": 400
+                },
+                "family": "Material Symbols Rounded",
+                "large": {
+                    "italic": false,
+                    "size": 24,
+                    "vaxes": {
+                    },
+                    "weight": 400
+                },
+                "medium": {
+                    "italic": false,
+                    "size": 18,
+                    "vaxes": {
+                    },
+                    "weight": 400
+                },
+                "small": {
+                    "italic": false,
+                    "size": 15,
+                    "vaxes": {
+                    },
+                    "weight": 400
+                }
+            },
+            "label": {
+                "family": "GoogleSansFlex",
+                "large": {
+                    "italic": false,
+                    "size": 14,
+                    "vaxes": {
+                        "ROND": 25
+                    },
+                    "weight": 500
+                },
+                "medium": {
+                    "italic": false,
+                    "size": 12,
+                    "vaxes": {
+                        "ROND": 25
+                    },
+                    "weight": 500
+                },
+                "small": {
+                    "italic": false,
+                    "size": 11,
+                    "vaxes": {
+                        "ROND": 25
+                    },
+                    "weight": 400
+                }
+            },
+            "mono": {
+                "family": "CaskaydiaCove NF",
+                "large": {
+                    "italic": false,
+                    "size": 16,
+                    "vaxes": {
+                    },
+                    "weight": 400
+                },
+                "medium": {
+                    "italic": false,
+                    "size": 14,
+                    "vaxes": {
+                    },
+                    "weight": 400
+                },
+                "small": {
+                    "italic": false,
+                    "size": 12,
+                    "vaxes": {
+                    },
+                    "weight": 400
+                }
+            },
+            "scale": 1,
+            "title": {
+                "family": "GoogleSansFlex",
+                "large": {
+                    "italic": false,
+                    "size": 22,
+                    "vaxes": {
+                        "ROND": 25
+                    },
+                    "weight": 500
+                },
+                "medium": {
+                    "italic": false,
+                    "size": 16,
+                    "vaxes": {
+                        "ROND": 25
+                    },
+                    "weight": 500
+                },
+                "small": {
+                    "italic": false,
+                    "size": 14,
+                    "vaxes": {
+                        "ROND": 25
+                    },
+                    "weight": 500
+                }
+            }
+        },
         "padding": {
             "scale": 1
         },
@@ -17,7 +185,7 @@
         "transparency": {
             "base": 0.85,
             "enabled": true,
-            "layers": 0.3973288814691152
+            "layers": 0.4
         }
     },
     "background": {
@@ -41,7 +209,7 @@
         "visualiser": {
             "autoHide": true,
             "blur": false,
-            "enabled": true,
+            "enabled": false,
             "rounding": 1,
             "spacing": 1
         },
@@ -56,7 +224,8 @@
         "clock": {
             "background": true,
             "showDate": true,
-            "showIcon": false
+            "showIcon": false,
+            "showSeconds": false
         },
         "dragThreshold": 20,
         "entries": [
@@ -106,21 +275,41 @@
             "tray": true
         },
         "scrollActions": {
-            "brightness": false,
-            "volume": false,
+            "brightness": true,
+            "volume": true,
             "workspaces": true
         },
         "showOnHover": true,
-        "status": {
-            "showAudio": true,
-            "showBattery": false,
-            "showBluetooth": true,
-            "showKbLayout": true,
-            "showLockStatus": true,
-            "showMicrophone": false,
-            "showNetwork": true,
-            "showWifi": false
-        },
+        "statusIcons": [
+            {
+                "enabled": true,
+                "id": "lockStatus"
+            },
+            {
+                "enabled": true,
+                "id": "audio"
+            },
+            {
+                "enabled": false,
+                "id": "microphone"
+            },
+            {
+                "enabled": true,
+                "id": "kbLayout"
+            },
+            {
+                "enabled": true,
+                "id": "network"
+            },
+            {
+                "enabled": true,
+                "id": "bluetooth"
+            },
+            {
+                "enabled": false,
+                "id": "battery"
+            }
+        ],
         "tray": {
             "background": true,
             "compact": false,
@@ -133,36 +322,45 @@
         "workspaces": {
             "activeIndicator": true,
             "activeLabel": "󰮯",
-            "activeTrail": false,
-            "capitalisation": "preserve",
+            "activeTrail": true,
+            "capitalisation": "Preserve",
             "label": "  ",
-            "maxWindowIcons": 0,
+            "maxWindowIcons": 5,
             "occupiedBg": false,
             "occupiedLabel": "󰮯",
-            "perMonitorWorkspaces": false,
+            "showUnoccupied": true,
             "showWindows": true,
             "showWindowsOnSpecialWorkspaces": true,
-            "shown": 6,
+            "shown": 5,
             "specialWorkspaceIcons": [
+                {
+                    "flags": "",
+                    "icon": "sports_esports",
+                    "name": "steam",
+                    "regex": ""
+                }
             ],
             "windowIcons": [
                 {
+                    "flags": "",
                     "icon": "sports_esports",
+                    "name": "",
                     "regex": "steam(_app_(default|[0-9]+))?"
                 }
             ]
         }
     },
     "border": {
-        "rounding": 20,
+        "rounding": 25,
+        "smoothing": 20,
         "thickness": 10
     },
     "dashboard": {
         "dragThreshold": 50,
         "enabled": true,
-        "mediaUpdateInterval": 300,
+        "mediaUpdateInterval": 500,
         "performance": {
-            "showBattery": true,
+            "showBattery": false,
             "showCpu": true,
             "showGpu": true,
             "showMemory": true,
@@ -170,18 +368,24 @@
             "showStorage": true
         },
         "resourceUpdateInterval": 1000,
-        "showOnHover": true
+        "showDashboard": true,
+        "showMedia": true,
+        "showOnHover": true,
+        "showPerformance": true,
+        "showWeather": true
     },
+    "enabled": true,
     "general": {
         "apps": {
             "audio": [
                 "pavucontrol"
             ],
             "explorer": [
-                "thunar"
+                "nautilus",
+                "--new-window"
             ],
             "playback": [
-                "mpv"
+                "Cine"
             ],
             "terminal": [
                 "kitty"
@@ -191,12 +395,14 @@
             "criticalLevel": 3,
             "warnLevels": [
                 {
+                    "critical": false,
                     "icon": "battery_android_frame_2",
                     "level": 20,
                     "message": "You might want to plug in a charger",
                     "title": "Low battery"
                 },
                 {
+                    "critical": false,
                     "icon": "battery_android_frame_1",
                     "level": 10,
                     "message": "You should probably plug in a charger <b>now</b>",
@@ -216,24 +422,39 @@
             "lockBeforeSleep": true,
             "timeouts": [
                 {
+                    "enabled": true,
                     "idleAction": "lock",
+                    "inhibitWhenAudio": false,
+                    "inhibitWhenCharging": false,
+                    "respectInhibitors": true,
                     "timeout": 1800
                 },
                 {
+                    "enabled": true,
                     "idleAction": "dpms off",
+                    "inhibitWhenAudio": false,
+                    "inhibitWhenCharging": false,
+                    "respectInhibitors": true,
                     "returnAction": "dpms on",
-                    "timeout": 2700
+                    "timeout": 3000
                 },
                 {
+                    "enabled": true,
                     "idleAction": [
                         "systemctl",
                         "suspend-then-hibernate"
                     ],
-                    "timeout": 3600
+                    "inhibitWhenAudio": false,
+                    "inhibitWhenCharging": false,
+                    "respectInhibitors": true,
+                    "timeout": 6000
                 }
             ]
         },
-        "logo": ""
+        "logo": "",
+        "mediaGifSpeedAdjustment": 300,
+        "sessionGifSpeed": 0.7,
+        "showOverFullscreen": false
     },
     "launcher": {
         "actionPrefix": ">",
@@ -281,17 +502,6 @@
                 "enabled": true,
                 "icon": "colors",
                 "name": "Variant"
-            },
-            {
-                "command": [
-                    "autocomplete",
-                    "transparency"
-                ],
-                "dangerous": false,
-                "description": "Change shell transparency",
-                "enabled": false,
-                "icon": "opacity",
-                "name": "Transparency"
             },
             {
                 "command": [
@@ -387,7 +597,7 @@
                 "command": [
                     "caelestia",
                     "shell",
-                    "controlCenter",
+                    "nexus",
                     "open"
                 ],
                 "dangerous": false,
@@ -403,18 +613,12 @@
         "favouriteApps": [
             "org.telegram.desktop",
             "steam",
-            "org.mozilla.Thunderbird",
-            "vmware-workstation",
-            "org.remmina.Remmina"
+            "cider",
+            "com.discordapp.Discord",
+            "discord",
+            "io.github.zbndev.Tidemark"
         ],
         "hiddenApps": [
-            "nm-connection-editor",
-            "uuctl",
-            "bssh",
-            "bvnc",
-            "avahi-discover",
-            "qt5ct",
-            "qt6ct"
         ],
         "maxShown": 7,
         "maxWallpapers": 9,
@@ -422,7 +626,7 @@
         "specialPrefix": "@",
         "useFuzzy": {
             "actions": false,
-            "apps": false,
+            "apps": true,
             "schemes": false,
             "variants": false,
             "wallpapers": false
@@ -433,7 +637,11 @@
         "enableFprint": true,
         "hideNotifs": false,
         "maxFprintTries": 3,
-        "recolourLogo": false
+        "recolourLogo": true
+    },
+    "nexus": {
+        "networkRescanInterval": 15000,
+        "wallpapersPerRow": 4
     },
     "notifs": {
         "actionOnClick": false,
@@ -441,7 +649,8 @@
         "defaultExpireTimeout": 5000,
         "expandThreshold": 20,
         "expire": true,
-        "fullscreen": "on",
+        "fullscreen": "On",
+        "fullscreenExpireTimeout": 2000,
         "groupPreviewNum": 3,
         "openExpanded": false
     },
@@ -453,17 +662,18 @@
     },
     "paths": {
         "lockNoNotifsPic": "root:/assets/dino.png",
-        "lyricsDir": "/home/herald/Music/lyrics/",
+        "lyricsDir": "~/Music/Lyrics/",
         "mediaGif": "root:/assets/bongocat.gif",
         "noNotifsPic": "root:/assets/dino.png",
         "sessionGif": "root:/assets/kurukuru.gif",
-        "wallpaperDir": "/home/herald/Pictures/Wallpapers"
+        "wallpaperDir": "~/Pictures/Wallpapers"
     },
     "services": {
         "audioIncrement": 0.1,
         "brightnessIncrement": 0.1,
+        "clockFormat": "TwentyFourHour",
         "defaultPlayer": "Cider",
-        "gpuType": "nvidia",
+        "gpuType": "Nvidia",
         "lyricsBackend": "Auto",
         "maxVolume": 1,
         "playerAliases": [
@@ -472,13 +682,10 @@
                 "to": "YT Music"
             }
         ],
-        "showLyrics": true,
         "smartScheme": true,
-        "useFahrenheit": false,
-        "useFahrenheitPerformance": false,
-        "useTwelveHourClock": false,
-        "visualiserBars": 45,
-        "weatherLocation": ""
+        "visualiserBars": 60,
+        "weatherLocation": "Moscow",
+        "weatherUnits": "Celsius"
     },
     "session": {
         "commands": {
@@ -487,9 +694,7 @@
                 "hibernate"
             ],
             "logout": [
-                "hyprctl",
-                "dispatch",
-                "exit"
+                "wayland-logout"
             ],
             "reboot": [
                 "systemctl",
@@ -519,7 +724,7 @@
         "maxToasts": 4,
         "quickToggles": [
             {
-                "enabled": true,
+                "enabled": false,
                 "id": "wifi"
             },
             {
@@ -527,7 +732,7 @@
                 "id": "bluetooth"
             },
             {
-                "enabled": true,
+                "enabled": false,
                 "id": "mic"
             },
             {
@@ -535,15 +740,15 @@
                 "id": "settings"
             },
             {
-                "enabled": true,
+                "enabled": false,
                 "id": "gameMode"
             },
             {
-                "enabled": true,
+                "enabled": false,
                 "id": "dnd"
             },
             {
-                "enabled": false,
+                "enabled": true,
                 "id": "vpn"
             }
         ],
@@ -557,19 +762,34 @@
             "fullscreen": "off",
             "gameModeChanged": true,
             "kbLayoutChanged": false,
+            "kbLimit": true,
             "nowPlaying": false,
             "numLockChanged": true,
             "vpnChanged": true
         },
         "vpn": {
-            "enabled": false,
+            "enabled": true,
             "provider": [
                 {
-                    "displayName": "Custom VPN",
-                    "enabled": true,
-                    "name": "custom"
+                    "connectCmd": [
+                        "nmcli",
+                        "connection",
+                        "up",
+                        "PP"
+                    ],
+                    "disconnectCmd": [
+                        "nmcli",
+                        "connection",
+                        "down",
+                        "PP"
+                    ],
+                    "displayName": "PP",
+                    "id": "vpn-msir2y2g-7kqy8",
+                    "interface": "ppp0",
+                    "name": "PP"
                 }
-            ]
+            ],
+            "selectedProvider": "vpn-msir2y2g-7kqy8"
         }
     }
 }

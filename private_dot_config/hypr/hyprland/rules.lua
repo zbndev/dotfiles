@@ -69,7 +69,6 @@ tagged_rule(opaque_tag, {
 	"krita|gimp|inkscape|darktable", -- Image editors
 	"resolve|kdenlive|shotcut", -- Video editors
 	"blender|godot", -- 3D editors
-	"(steam_app_(default|[0-9]+))|gamescope", -- Games
 }, "class")
 
 -- Floating apps
@@ -78,6 +77,7 @@ tagged_rule(float_tag, {
 	"yad|zenity", -- Dialogs
 	"wev", -- Input detector
 	"org.gnome.FileRoller|file-roller", -- Archive manager
+	"xarchiver",
 	"blueman-manager", -- Bluetooth GUI
 	"com.github.GradienceTeam.Gradience", -- GTK themer (deprecated)
 	"feh|imv|swappy", -- Image viewers
@@ -87,6 +87,7 @@ tagged_rule(float_tag, {
 tagged_rule(float_tag, {
 	"File (Operation|Upload)( Progress)?", -- File manager operation progress (upload, move, copy, etc)
 	".* Properties", -- File properties
+	'Rename ".*"', -- File renaming
 }, "title")
 
 -- Sized floaters
@@ -119,7 +120,8 @@ tagged_rule(game_tag, {
 	"steam_app_[0-9]+", -- Steam games
 	"steam_app_default", -- Lutris games
 	"gamescope", -- Gamescope
-})
+	"Warcraft",
+}, "class")
 
 hl.window_rule({ match = { class = "Stf.TicketWizard|v2rayN" }, tag = "+float_60_70" })
 hl.window_rule({ match = { title = "^(Clash Verge)$" }, tag = "+float_60_70" })
@@ -139,7 +141,7 @@ tagged_rule(music_player_tag, {
 	"Spotify", -- Spotify
 	"Cider", -- Apple music
 	"com.github.th-ch.youtube-music|com-maxrave-simpmusic-MainKt", -- YouTube music
-})
+}, "class")
 tagged_rule(music_player_tag, {
 	"Spotify|Spotify Free", -- Spotify wayland, it has no class for some reason
 }, "initial_title")
@@ -180,13 +182,13 @@ create_tag(float_tag, { float = true })
 create_tag(float_50_60_tag, { float = true, size = "(monitor_w*0.5) (monitor_h*0.6)", center = true })
 create_tag(float_60_70_tag, { float = true, size = "(monitor_w*0.6) (monitor_h*0.7)", center = true })
 create_tag(float_70_80_tag, { float = true, size = "(monitor_w*0.7) (monitor_h*0.8)", center = true })
-create_tag(game_tag, { immediate = true, idle_inhibit = "always" })
+create_tag(game_tag, { opaque = true, immediate = true, idle_inhibit = "always" })
 create_tag(xwl_popup_tag, {
-    no_dim = true,
-    no_shadow = true,
-    no_blur = true,
-    opaque = true,
-    rounding = math.min(10, vars.windowRounding), -- Popups are usually small, so we want to limit the rounding
+	no_dim = true,
+	no_shadow = true,
+	no_blur = true,
+	opaque = true,
+	rounding = math.min(10, vars.windowRounding), -- Popups are usually small, so we want to limit the rounding
 })
 create_tag(system_monitor_tag, { workspace = "special:sysmon" })
 create_tag(music_player_tag, { workspace = "special:music" })

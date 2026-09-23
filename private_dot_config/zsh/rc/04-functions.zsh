@@ -2,25 +2,35 @@ function exists() {
   command -v "$1" >/dev/null 2>&1
 }
 
-function ssh {
-  if [ "$2" = "" ]; then
-    conn="$1"
-    sshhost=$(printf "%s" "${conn}" | cut -d '@' -f2)
-    if rg -U -i "^#.*Features:.*mosh.*\nHost ${sshhost}" \
-      "${HOME}/.ssh/config" >/dev/null; then
-      printf "connecting with mosh ...\n"
-      command mosh ${conn}
-    else
-      printf "connecting with ssh ...\n"
-      command ssh ${conn}
-    fi
-  else
-    printf "connecting with ssh ...\n"
-    command ssh $@
+function with-pass-env() {
+  if (( $# < 3 )); then
+    print -u2 'usage: with-pass-env ENV_NAME pass/entry command [args...]'
+    return 2
   fi
+
+  local env_name=$1 pass_entry=$2
+  shift 2
+
+  local secret
+  secret=$(pass show "$pass_entry") || return
+  local -x "$env_name=$secret"
+  command "$@"
+}
+
+function oc() {
+  OPENCODE_PORT=4096 command opencode --port 4096 "$@"
+}
+
+function pi-glm() {
+  PI_DIALECT=glm command pi "$@"
 }
 
 function rip() {
+  (( $# == 1 )) || {
+    print -u2 'usage: rip URL'
+    return 2
+  }
+
   yt-dlp \
     -f bestaudio \
     --extract-audio \
@@ -32,19 +42,17 @@ function rip() {
 }
 
 function video-to-gif() {
-  fps="$3"
-  if [[ "$3" == "" ]]; then
-    fps="10"
+  if (( $# < 2 || $# > 3 )); then
+    print -u2 'usage: video-to-gif INPUT OUTPUT [FPS]'
+    return 2
   fi
+
+  local fps=${3:-10}
+  local filter="[0:v]setpts=0.5*PTS,fps=${fps},scale=800:-1:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse"
 
   ffmpeg \
     -i "$1" \
-    -filter_complex \
-    $(printf "%s%s%s%s" \
-      "[0:v]setpts=0.5*PTS,fps=" \
-      $fps \
-      ",scale=800:-1:flags=lanczos,split[s0][s1];" \
-      "[s0]palettegen[p];[s1][p]paletteuse") \
+    -filter_complex "$filter" \
     -filter:a 'atempo=1,atempo=1' \
     -loop 0 \
     "$2"
