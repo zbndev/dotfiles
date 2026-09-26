@@ -170,6 +170,7 @@ hl.window_rule({ match = { class = "fusion360.exe", title = "Fusion360|(Marking 
 tagged_rule(float_tag, {
 	{ class = "com-atlauncher-App", title = "ATLauncher Console" },
 	{ class = "PandoraLauncher", title = "Minecraft Game Output" },
+	{ class = "tauri launcher.exe", title = "launcher"},
 })
 
 -------------------------
