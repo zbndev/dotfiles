@@ -1,5 +1,6 @@
 local vars = require("variables")
-local fn = require("utils.functions")
+local fn   = require("utils.functions")
+
 
 -- Flags
 local locked           = { locked = true }
@@ -12,6 +13,10 @@ local function normalise_keybind(key)
     return key:gsub("%s+", ""):lower()
 end
 
+local function valid_keybind(key)
+    return type(key) == "string" and key:match("%S") ~= nil
+end
+
 local function repeating_unless_mouse(key)
     return not normalise_keybind(key):find("mouse", 1, true) and repeating or nil
 end
@@ -20,10 +25,10 @@ local function flatten_keybinds(keybinds, keys)
     keys = keys or {}
 
     if type(keybinds) == "table" then
-        for _, keybind in ipairs(keybinds) do
+        for _, keybind in pairs(keybinds) do
             flatten_keybinds(keybind, keys)
         end
-    elseif keybinds ~= nil then
+    elseif valid_keybind(keybinds) then
         keys[#keys + 1] = keybinds
     end
 
@@ -38,6 +43,10 @@ local function create_bind(keybinds, action, flags)
     for _, key in ipairs(flatten_keybinds(keybinds)) do
         hl.bind(key, action, get_flags(key))
     end
+end
+
+local function extend_keybind(base, suffix)
+    return valid_keybind(base) and base .. " + " .. suffix or nil
 end
 
 -- Launcher
@@ -59,24 +68,24 @@ create_bind(vars.kbLock, hl.dsp.global("caelestia:lock"))
 
 -- Restore lock
 create_bind(vars.kbRestoreLock, function()
-	hl.dispatch(hl.dsp.exec_cmd("caelestia shell -d"))
-	hl.dispatch(hl.dsp.global("caelestia:lock"))
+    hl.dispatch(hl.dsp.exec_cmd("caelestia shell -d"))
+    hl.dispatch(hl.dsp.global("caelestia:lock"))
 end)
 
 -- Kill/restart
-create_bind("CTRL + SUPER + SHIFT + R", hl.dsp.exec_cmd("qs -c caelestia kill"), { release = true })
+create_bind("CTRL + SUPER + SHIFT + R", hl.dsp.exec_cmd("qs -c caelestia kill"), release)
 create_bind(
-	"CTRL + SUPER + ALT + R",
-	hl.dsp.exec_cmd("qs -c caelestia kill; sleep .1; caelestia shell -d"),
-	{ release = true }
+    "CTRL + SUPER + ALT + R",
+    hl.dsp.exec_cmd("qs -c caelestia kill; sleep .1; caelestia shell -d"),
+    release
 )
 
 for i = 1, 10 do
-	local key = i % 10 -- 10 maps to key 0
-	create_bind(vars.kbGoToWs .. " + " .. key, fn.wsaction("focus", "", i))
-	create_bind(vars.kbMoveWinToWs .. " + " .. key, fn.wsaction("move", "", i))
-	create_bind(vars.kbGoToWsGroup .. " + " .. key, fn.wsaction("focus", "group", i))
-	create_bind(vars.kbMoveWinToWsGroup .. " + " .. key, fn.wsaction("move", "group", i))
+    local key = i % 10 -- 10 maps to key 0
+    create_bind(extend_keybind(vars.kbGoToWs, key), fn.wsaction("focus", "", i))
+    create_bind(extend_keybind(vars.kbMoveWinToWs, key), fn.wsaction("move", "", i))
+    create_bind(extend_keybind(vars.kbGoToWsGroup, key), fn.wsaction("focus", "group", i))
+    create_bind(extend_keybind(vars.kbMoveWinToWsGroup, key), fn.wsaction("move", "group", i))
 end
 
 -- Go to workspace -1/+1
@@ -123,18 +132,16 @@ create_bind(vars.kbNormalizeWindow, function()
     hl.dispatch(hl.dsp.window.center())
 end)
 create_bind(vars.kbWindowPip, function()
-	local a = hl.get_active_window()
-	if a then
-		local pip = fn.move_actions(a) or {}
-		if not a.floating then
-			table.insert(pip, 1, hl.dsp.window.float())
-		end
-		table.insert(pip, hl.dsp.window.pin({ action = "on", window = "address:" .. a.address }))
+    local a = hl.get_active_window()
+    if a then
+        local pip = fn.move_actions(a) or {}
+        if not a.floating then table.insert(pip, 1, hl.dsp.window.float()) end
+        table.insert(pip, hl.dsp.window.pin({ action = "on", window = "address:" .. a.address }))
 
-		for _, x in ipairs(pip) do
-			hl.dispatch(x)
-		end
-	end
+        for _, x in ipairs(pip) do
+            hl.dispatch(x)
+        end
+    end
 end)
 create_bind(vars.kbPinWindow, hl.dsp.window.pin())
 create_bind(vars.kbWindowFullscreen, hl.dsp.window.fullscreen({ mode = "fullscreen" }))
@@ -179,22 +186,19 @@ create_bind({ vars.kbMediaStop, "XF86AudioStop" }, hl.dsp.global("caelestia:medi
 create_bind({ vars.kbVolumeMute, "XF86AudioMute" }, hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), locked)
 create_bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), locked)
 create_bind(
-	"XF86AudioRaiseVolume",
-	hl.dsp.exec_cmd(
-		"wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0; wpctl set-volume @DEFAULT_AUDIO_SINK@ "
-			.. (vars.volumeMax / 100)
-			.. " @DEFAULT_AUDIO_SINK@ "
-			.. vars.volumeStep
-			.. "%+"
-	),
-	locked_repeating
+    "XF86AudioRaiseVolume",
+    hl.dsp.exec_cmd(
+        "wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume -l " ..
+        (vars.volumeMax / 100) .. " @DEFAULT_AUDIO_SINK@ " .. vars.volumeStep .. "%+"
+    ),
+    locked_repeating
 )
 create_bind(
-	"XF86AudioLowerVolume",
-	hl.dsp.exec_cmd(
-		"wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume @DEFAULT_AUDIO_SINK@ " .. vars.volumeStep .. "%-"
-	),
-	locked_repeating
+    "XF86AudioLowerVolume",
+    hl.dsp.exec_cmd(
+        "wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume @DEFAULT_AUDIO_SINK@ " .. vars.volumeStep .. "%-"
+    ),
+    locked_repeating
 )
 
 -- Sleep
@@ -206,17 +210,16 @@ create_bind(vars.kbClipboardDel, hl.dsp.exec_cmd("pkill fuzzel || caelestia clip
 create_bind(vars.kbEmoji, hl.dsp.exec_cmd("pkill fuzzel || caelestia emoji -p"))
 create_bind(
     vars.kbClipboardPasteLatest,
-	hl.dsp.exec_cmd('sleep 0.5s && ydotool type -d 1 "$(cliphist list | head -1 | cliphist decode)"'),
-	locked
+    hl.dsp.exec_cmd('sleep 0.5s && ydotool type -d 1 "$(cliphist list | head -1 | cliphist decode)"'),
+    locked
 )
 
 -- Testing
 create_bind(
-	"SUPER + ALT + F12",
-	hl.dsp.exec_cmd(
-		"notify-send -u low -i dialog-information-symbolic 'Test notification' "
-			.. [["Here's a really long message to test truncation and wrapping\nYou can middle click or flick this notification to dismiss it!"]]
-			.. " -a 'Shell' -A 'Test1=I got it!' -A 'Test2=Another action'"
-	)
+    "SUPER + ALT + F12",
+    hl.dsp.exec_cmd(
+        "notify-send -u low -i dialog-information-symbolic 'Test notification' " ..
+        [["Here's a really long message to test truncation and wrapping\nYou can middle click or flick this notification to dismiss it!"]] ..
+        " -a 'Shell' -A 'Test1=I got it!' -A 'Test2=Another action'"
+    )
 )
-

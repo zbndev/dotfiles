@@ -3,22 +3,22 @@ local vars = require("variables")
 -- Tags an array of window matches. If `field` is given, matches should be an
 -- array of strings. Otherwise, it should be an array of tables.
 local function tagged_rule(tag, matches, field)
-	for _, match in ipairs(matches) do
-		if field then
-			local table = {}
-			table[field] = match
-			match = table
-		end
-		hl.window_rule({ match = match, tag = "+" .. tag })
-	end
+    for _, match in ipairs(matches) do
+        if field then
+            local table = {}
+            table[field] = match
+            match = table
+        end
+        hl.window_rule({ match = match, tag = "+" .. tag })
+    end
 end
 
 local function create_tag(tag, rules)
-	local rule = { match = { tag = tag } }
-	for k, v in pairs(rules) do
-		rule[k] = v
-	end
-	hl.window_rule(rule)
+    local rule = { match = { tag = tag } }
+    for k, v in pairs(rules) do
+        rule[k] = v
+    end
+    hl.window_rule(rule)
 end
 
 -- All tags
@@ -34,129 +34,131 @@ local music_player_tag = "music_player"
 local communication_app_tag = "communication_app"
 local todo_app_tag = "todo_app"
 
+
 ----------------------
 ---- Window rules ----
 ----------------------
 
 -- Apply default opacity to all windows except fullscreen
-
 hl.window_rule({ match = { fullscreen = false }, opacity = vars.windowOpacity .. " override" })
 
 -- Center all floating windows except xwayland windows (xwayland popups count as windows)
-
 hl.window_rule({ match = { float = true, xwayland = false }, center = true })
 
+-- Picture in picture (move and resize done via resizer in execs.lua)
 hl.window_rule({
-	match = { title = "Picture(-| )in(-| )[Pp]icture" },
-	move = "(monitor_w*0.98-window_w) (monitor_h*0.97-window_h)", -- Initial move so window doesn't jump so much
-	pin = true,
-	float = true,
-	keep_aspect_ratio = true,
+    match             = { title = "Picture(-| )in(-| )[Pp]icture" },
+    move              = "(monitor_w*0.98-window_w) (monitor_h*0.97-window_h)", -- Initial move so window doesn't jump so much
+    pin               = true,
+    float             = true,
+    keep_aspect_ratio = true,
 })
 
--- Personal rules
-hl.window_rule({ match = { class = "org.remmina.Remmina", title = "^(Remmina)$" }, float = true, size = "1800 1000" })
-hl.window_rule({ match = { class = "io.github.diegopvlk.Cine" }, tag = "+float" })
-hl.window_rule({ match = { class = "^(path of building.exe)$" }, tag = "+float" })
-hl.window_rule({ match = { class = "^(xdg-desktop-portal-gtk)$" }, float = true, center = true, size = "900 600" })
+
+----------------------
+---- Tagged rules ----
+----------------------
 
 -- Opaque apps
 tagged_rule(opaque_tag, {
-	"foot", -- Terminal
-	"equibop", -- Discord client
-	"org.quickshell", -- Quickshell
-	"feh|imv|swappy", -- Image viewers
-	"krita|gimp|inkscape|darktable", -- Image editors
-	"resolve|kdenlive|shotcut", -- Video editors
-	"blender|godot", -- 3D editors
+    "foot",                          -- Terminal
+    "equibop",                       -- Discord client
+    "org.quickshell",                -- Quickshell
+    "feh|imv|swappy",                -- Image viewers
+    "krita|gimp|inkscape|darktable", -- Image editors
+    "resolve|kdenlive|shotcut",      -- Video editors
+    "blender|godot",                 -- 3D editors
 }, "class")
+
 
 -- Floating apps
 tagged_rule(float_tag, {
-	"guifetch", -- System info
-	"yad|zenity", -- Dialogs
-	"wev", -- Input detector
-	"org.gnome.FileRoller|file-roller", -- Archive manager
-	"xarchiver",
-	"blueman-manager", -- Bluetooth GUI
-	"com.github.GradienceTeam.Gradience", -- GTK themer (deprecated)
-	"feh|imv|swappy", -- Image viewers
-	"system-config-printer", -- Printer config
-	"org.quickshell", -- Quickshell
+    "guifetch",                           -- System info
+    "yad|zenity",                         -- Dialogs
+    "wev",                                -- Input detector
+    "org.gnome.FileRoller|file-roller",   -- Archive manager
+    "blueman-manager",                    -- Bluetooth GUI
+    "com.github.GradienceTeam.Gradience", -- GTK themer (deprecated)
+    "feh|imv|swappy",                     -- Image viewers
+    "org.quickshell",                     -- Quickshell
 }, "class")
 tagged_rule(float_tag, {
-	"File (Operation|Upload)( Progress)?", -- File manager operation progress (upload, move, copy, etc)
-	".* Properties", -- File properties
-	'Rename ".*"', -- File renaming
+    "File (Operation|Upload)( Progress)?", -- File manager operation progress (upload, move, copy, etc)
+    ".* Properties",                       -- File properties
+    'Rename ".*"',                         -- File renaming
 }, "title")
+
 
 -- Sized floaters
 -- 60% x 70%
 tagged_rule(float_60_70_tag, {
-	"(Select|Open)( a)? (File|Folder)(s)?", -- File dialogs
-	"Save As", -- Save dialogs
-	"Library", -- * I don't remember what this matches...
+    "(Select|Open)( a)? (File|Folder)(s)?", -- File dialogs
+    "Save As",                              -- Save dialogs
+    "Library",                              -- * I don't remember what this matches...
 }, "title")
 tagged_rule(float_60_70_tag, {
-	{ title = "(Save|Export) Image", class = "gimp" }, -- GIMP export/save
+    { title = "(Save|Export) Image", class = "gimp" }, -- GIMP export/save
 })
 tagged_rule(float_60_70_tag, {
-	"org.pulseaudio.pavucontrol|com.saivert.pwvucontrol", -- Audio control
-	"yad-icon-browser", -- GTK icon browser
+    { title = "Blender File View", class = "blender" }, -- Blender file dialogs
+})
+tagged_rule(float_60_70_tag, {
+    "org.pulseaudio.pavucontrol|com.saivert.pwvucontrol", -- Audio control
+    "yad-icon-browser",                                   -- GTK icon browser
 }, "class")
 
 -- 70% x 80%
 tagged_rule(float_70_80_tag, {
-	"org.gnome.Settings", -- System settings
+    "org.gnome.Settings", -- System settings
 }, "class")
 
 -- 50% x 60%
 tagged_rule(float_50_60_tag, {
-	"nwg-look", -- GTK theme manager
+    "nwg-look",              -- GTK theme manager
+    "system-config-printer", -- Printer config
 }, "class")
+
 
 -- Games
 tagged_rule(game_tag, {
-	"steam_app_[0-9]+", -- Steam games
-	"steam_app_default", -- Lutris games
-	"gamescope", -- Gamescope
-	"Warcraft",
+    "steam_app_[0-9]+",  -- Steam games
+    "steam_app_default", -- Lutris games
+    "gamescope",         -- Gamescope
 }, "class")
 
-hl.window_rule({ match = { class = "Stf.TicketWizard|v2rayN" }, tag = "+float_60_70" })
-hl.window_rule({ match = { title = "^(Clash Verge)$" }, tag = "+float_60_70" })
-hl.window_rule({ match = { class = "org.qbittorrent.qBittorrent" }, tag = "+float_70_80" })
-hl.window_rule({ match = { class = "org.telegram.desktop", title = "^(Media viewer)$" }, tag = "+float_70_80" })
 
 -- Xwayland popups
 tagged_rule(xwl_popup_tag, {
-	{ xwayland = true, title = "win[0-9]+" },
-	{ xwayland = true, title = "", class = "", initial_title = "", initial_class = "" },
+    { xwayland = true, title = "win[0-9]+" },
+    { xwayland = true, title = "",         class = "", initial_title = "", initial_class = "" }
 })
+
 
 -- Special workspaces
 tagged_rule(system_monitor_tag, { "btop" }, "class")
 tagged_rule(music_player_tag, {
-	"feishin|Supersonic|Plexamp", -- Self hosted
-	"Spotify", -- Spotify
-	"Cider", -- Apple music
-	"com.github.th-ch.youtube-music|com-maxrave-simpmusic-MainKt", -- YouTube music
+    "feishin|Supersonic|Plexamp",                                  -- Self hosted
+    "Spotify",                                                     -- Spotify
+    "Cider",                                                       -- Apple music
+    "com.github.th-ch.youtube-music|com-maxrave-simpmusic-MainKt", -- YouTube music
 }, "class")
 tagged_rule(music_player_tag, {
-	"Spotify|Spotify Free", -- Spotify wayland, it has no class for some reason
+    "Spotify|Spotify Free" -- Spotify wayland, it has no class for some reason
 }, "initial_title")
 tagged_rule(communication_app_tag, {
-	"discord|equibop|vesktop", -- Discord clients
-	"whatsapp", -- Whatsapp
+    "discord|equibop|vesktop", -- Discord clients
+    "whatsapp"                 -- Whatsapp
 }, "class")
 tagged_rule(todo_app_tag, {
-	"todoist", -- Todoist
+    "todoist" -- Todoist
 }, "class")
+
 
 -----------------------
 ---- Per app rules ----
 -----------------------
 
+-- Steam
 tagged_rule(float_tag, { { class = "steam", title = "Friends List" } })
 tagged_rule(xwl_popup_tag, { { class = "steam", title = "" } })
 
@@ -168,10 +170,10 @@ hl.window_rule({ match = { class = "fusion360.exe", title = "Fusion360|(Marking 
 
 -- Minecraft launcher consoles
 tagged_rule(float_tag, {
-	{ class = "com-atlauncher-App", title = "ATLauncher Console" },
-	{ class = "PandoraLauncher", title = "Minecraft Game Output" },
-	{ class = "tauri launcher.exe", title = "launcher"},
+    { class = "com-atlauncher-App", title = "ATLauncher Console" },
+    { class = "PandoraLauncher",    title = "Minecraft Game Output" },
 })
+
 
 -------------------------
 ---- Tag definitions ----
@@ -185,16 +187,17 @@ create_tag(float_60_70_tag, { float = true, size = "(monitor_w*0.6) (monitor_h*0
 create_tag(float_70_80_tag, { float = true, size = "(monitor_w*0.7) (monitor_h*0.8)", center = true })
 create_tag(game_tag, { opaque = true, immediate = true, idle_inhibit = "always" })
 create_tag(xwl_popup_tag, {
-	no_dim = true,
-	no_shadow = true,
-	no_blur = true,
-	opaque = true,
-	rounding = math.min(10, vars.windowRounding), -- Popups are usually small, so we want to limit the rounding
+    no_dim = true,
+    no_shadow = true,
+    no_blur = true,
+    opaque = true,
+    rounding = math.min(10, vars.windowRounding), -- Popups are usually small, so we want to limit the rounding
 })
 create_tag(system_monitor_tag, { workspace = "special:sysmon" })
 create_tag(music_player_tag, { workspace = "special:music" })
 create_tag(communication_app_tag, { workspace = "special:communication" })
 create_tag(todo_app_tag, { workspace = "special:todo" })
+
 
 -------------------------
 ---- Workspace rules ----
@@ -203,14 +206,15 @@ create_tag(todo_app_tag, { workspace = "special:todo" })
 hl.workspace_rule({ workspace = "w[tv1]s[false]", gaps_out = vars.singleWindowGapsOut })
 hl.workspace_rule({ workspace = "f[1]s[false]", gaps_out = vars.singleWindowGapsOut })
 
+
 ---------------------
 ---- Layer rules ----
 ---------------------
 
-hl.layer_rule({ match = { namespace = "hyprpicker" }, animation = "fade" }) -- Colour picker out animation
-hl.layer_rule({ match = { namespace = "logout_dialog" }, animation = "fade" }) -- wlogout
-hl.layer_rule({ match = { namespace = "selection" }, animation = "fade" }) -- slurp
-hl.layer_rule({ match = { namespace = "wayfreeze" }, animation = "fade" }) -- wayfreeze
+hl.layer_rule({ match = { namespace = "hyprpicker" }, animation = "fade" })                 -- Colour picker out animation
+hl.layer_rule({ match = { namespace = "logout_dialog" }, animation = "fade" })              -- wlogout
+hl.layer_rule({ match = { namespace = "selection" }, animation = "fade" })                  -- slurp
+hl.layer_rule({ match = { namespace = "wayfreeze" }, animation = "fade" })                  -- wayfreeze
 hl.layer_rule({ match = { namespace = "launcher" }, animation = "popin 80%", blur = true }) -- Fuzzel
 
 -- Shell

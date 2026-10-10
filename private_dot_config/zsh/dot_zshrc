@@ -17,3 +17,6 @@ done
 if [[ ${ZSH_PROFILE:-0} == 1 ]]; then
   zprof
 fi
+
+# bun completions
+[ -s "/home/herald/.local/share/bun/_bun" ] && source "/home/herald/.local/share/bun/_bun"

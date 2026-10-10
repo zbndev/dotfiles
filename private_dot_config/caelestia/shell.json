@@ -775,21 +775,21 @@
                         "nmcli",
                         "connection",
                         "up",
-                        "PP"
+                        "iss"
                     ],
                     "disconnectCmd": [
                         "nmcli",
                         "connection",
                         "down",
-                        "PP"
+                        "iss"
                     ],
-                    "displayName": "PP",
-                    "id": "vpn-msir2y2g-7kqy8",
-                    "interface": "ppp0",
-                    "name": "PP"
+                    "displayName": "ISS",
+                    "id": "vpn-mv190lre-7q7hc",
+                    "interface": "tun_iss",
+                    "name": "openvpn"
                 }
             ],
-            "selectedProvider": "vpn-msir2y2g-7kqy8"
+            "selectedProvider": "vpn-mv190lre-7q7hc"
         }
     }
 }

@@ -29,7 +29,7 @@
   "toggles": {
     "communication": {
       "discord": {
-        "enable": true,
+        "enable": false,
         "match": [
           {
             "class": "discord"

@@ -37,7 +37,7 @@ gui:
       - "#c8813a"
     defaultFgColor:
       - "#e6e6e6"
-      # <<< caelestia-colorizer (managed block) <<<
+# <<< caelestia-colorizer (managed block) <<<
   commitLength:
     show: true
   mouseEvents: true
