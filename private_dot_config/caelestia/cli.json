@@ -24,7 +24,7 @@
     "iconTheme": "Papirus-Dark",
     "iconThemeLight": "Papirus-Light",
     "iconThemeDark": "Papirus-Dark",
-    "postHook": "sudo /usr/share/sddm/themes/caelestia/scripts/sync.sh --posthook && ~/.local/bin/caelestia-colorizer"
+    "postHook": "grep -q backdrop-filter ~/.config/gtk-4.0/gtk.css || echo 'window { backdrop-filter: blur(20px); }' >> ~/.config/gtk-4.0/gtk.css; sudo /usr/share/sddm/themes/caelestia/scripts/sync.sh --posthook && ~/.local/bin/caelestia-colorizer"
   },
   "toggles": {
     "communication": {

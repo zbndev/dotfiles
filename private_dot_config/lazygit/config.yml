@@ -37,7 +37,11 @@ gui:
       - "#c8813a"
     defaultFgColor:
       - "#e6e6e6"
-# <<< caelestia-colorizer (managed block) <<<
+      # <<< caelestia-colorizer (managed block) <<<
+    branchColorPatterns:
+      ^feature/: '#11aaff' # use a light blue for branches beginning with 'docs/'
+      ^bugfix/: '#f28500' # use a light blue for branches beginning with 'docs/'
+      ISSUE-\d+: '#ff5733' # use a bright orange for branches containing 'ISSUE-<some-number>'
   commitLength:
     show: true
   mouseEvents: true
@@ -57,10 +61,6 @@ gui:
   skipRewordInEditorWarning: false # for skipping the confirmation before launching the reword editor
   border: rounded # one of 'single' | 'double' | 'rounded' | 'hidden'
   notARepository: quit
-  branchColorPatterns:
-    ^feature/: '#11aaff' # use a light blue for branches beginning with 'docs/'
-    ^bugfix/: '#f28500' # use a light blue for branches beginning with 'docs/'
-    ISSUE-\d+: '#ff5733' # use a bright orange for branches containing 'ISSUE-<some-number>'
 git:
   diffRenderers:
     - colorArg: always
